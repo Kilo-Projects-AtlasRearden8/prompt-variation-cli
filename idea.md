@@ -1,0 +1,6 @@
+Problem: Dylan Asdale writes beginner AI guides and needs to compare how small wording changes affect an LLM's output (e.g., testing "Explain quantum computing like I'm 5", "like I'm a nurse", and "like I'm a chess player" against the same model). Today he retypes the whole prompt by hand for each variant, which is slow and introduces typos.
+Who: beginner AI authors, educators, and small-business users running local LLMs (e.g., Ollama) who need many prompt wording variations to compare results.
+Today: copy-paste into a chat UI and manually retype each variant; mistakes slip in, there is no history linking each output to its exact variant prompt, and nothing is reproducible.
+Alternatives: (1) PromptLayer/LangSmith-style prompt-management platforms — account- and API-key driven, cloud-first, overkill for a solo local user. (2) Ollama's own CLI/chat — sends one prompt at a time with no variation generation or saved variant history.
+Why this wins: a small local-first Python CLI that reads a prompt template, generates N variations through a configurable OpenAI-compatible endpoint (default Ollama, no API key), and saves each variant plus its output locally for reproducible, beginner-friendly comparison.
+VERDICT: BUILD
