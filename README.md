@@ -5,7 +5,27 @@ configurable OpenAI-compatible endpoint (default Ollama) and saves every
 result to disk. No API keys, no cloud account, nothing leaves your machine.
 
 Written for Dylan Asdale / Asdale Dynamics, LLC — beginner-friendly AI
-education and practical local-LLM tools.
+education and practical local-LLM tools. Explained plain, step by step, like a
+friend would.
+
+## Why this exists
+
+If you write AI guides, books, or tutorials, you often want to see how small
+wording changes affect a model's output. For example, you might test the same
+idea three ways:
+
+- "Explain quantum computing like I'm 5"
+- "Explain quantum computing like I'm a nurse"
+- "Explain quantum computing like I'm a chess player"
+
+Today, most people retype each version by hand in a chat window. It's slow,
+easy to mistype, and there's no record linking each output back to the exact
+prompt that produced it.
+
+`prompt-variation-cli` does that repetition for you. You give it one prompt
+and a number of variations, it asks your local model to rephrase it, runs each
+variation (optional), and saves everything to a JSON file on your computer.
+Nothing is uploaded, no account is needed, and no API key is required.
 
 ## Usage
 
@@ -42,7 +62,8 @@ prompt-variations generate \
   --temperature 0.4
 ```
 
-Generate variations and get the model's output for each one, all saved locally:
+Generate variations **and** get the model's output for each one, all saved
+locally:
 
 ```bash
 prompt-variations run \
@@ -51,19 +72,28 @@ prompt-variations run \
   --output ./prompt_variations
 ```
 
+See every run you've saved, newest first:
+
+```bash
+prompt-variations list
+```
+
 Each run is saved as `prompt_variations/run_<timestamp>.json` with a
 `latest.json` mirror, containing the endpoint, model, base prompt, and every
 variation (plus its output when using `run`).
 
 ## Options
 
-- `--prompt TEXT` — prompt to vary (alternative: `--prompt-file PATH`)
-- `--count N` — number of variations to generate (default: 5)
-- `--endpoint URL` — OpenAI-compatible base URL (default: http://localhost:11434/v1)
-- `--model NAME` — model name sent to the endpoint (default: llama3)
-- `--temperature FLOAT` — sampling temperature (default: 0.7)
-- `--timeout SECONDS` — request timeout (default: 60)
-- `--output DIR` — local folder for saved results (default: prompt_variations)
+| Option | Meaning | Default |
+|--------|---------|---------|
+| `--prompt TEXT` | Prompt to vary (use with `--count`) | — |
+| `--prompt-file PATH` | Read the prompt from a file instead of `--prompt` | — |
+| `--count N` | Number of variations to generate (must be at least 1) | 5 |
+| `--endpoint URL` | OpenAI-compatible base URL | http://localhost:11434/v1 |
+| `--model NAME` | Model name sent to the endpoint | llama3 |
+| `--temperature FLOAT` | Sampling temperature | 0.7 |
+| `--timeout SECONDS` | Request timeout in seconds | 60 |
+| `--output DIR` | Local folder for saved results | prompt_variations |
 
 ## Tests
 
