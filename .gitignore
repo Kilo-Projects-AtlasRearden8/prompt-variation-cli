@@ -1,17 +1,21 @@
-# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
-.eggs/
-build/
-dist/
-.venv/
-venv/
-
-# pytest
-.pytest_cache/
-.coverage
-htmlcov/
 
 # Local-first output (created at runtime)
+# Python
+# pytest
+*.egg-info/
+*.py[cod]
+*.pyc
+.coverage
+.eggs/
+.env
+.env.*
+.pytest_cache/
+.venv/
+__pycache__/
+build/
+dist/
+dist/*.tmp
+htmlcov/
+node_modules/
 prompt_variations/
+venv/
